@@ -1,0 +1,77 @@
+  [1m[35m (1.5ms)[0m  [1m[35mCREATE TABLE "schema_migrations" ("version" varchar NOT NULL PRIMARY KEY)[0m
+  [1m[35m (0.4ms)[0m  [1m[35mCREATE TABLE "ar_internal_metadata" ("key" varchar NOT NULL PRIMARY KEY, "value" varchar, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Migrating to CreateOrders (1)
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  [1m[35m (0.2ms)[0m  [1m[35mCREATE TABLE "orders" ("id" integer PRIMARY KEY AUTOINCREMENT NOT NULL, "user_id" integer NOT NULL, "product_name" varchar NOT NULL, "amount" decimal(10,2) NOT NULL, "created_at" datetime(6) NOT NULL, "updated_at" datetime(6) NOT NULL)[0m
+  [1m[35m (0.0ms)[0m  [1m[35mCREATE INDEX "index_orders_on_user_id" ON "orders" ("user_id")[0m
+  [1m[36mActiveRecord::SchemaMigration Create (0.1ms)[0m  [1m[32mINSERT INTO "schema_migrations" ("version") VALUES (?)[0m  [["version", "1"]]
+  [1m[36mTRANSACTION (0.7ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mActiveRecord::InternalMetadata Load (0.0ms)[0m  [1m[34mSELECT "ar_internal_metadata".* FROM "ar_internal_metadata" WHERE "ar_internal_metadata"."key" = ? LIMIT ?[0m  [["key", "environment"], ["LIMIT", 1]]
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mActiveRecord::InternalMetadata Create (0.2ms)[0m  [1m[32mINSERT INTO "ar_internal_metadata" ("key", "value", "created_at", "updated_at") VALUES (?, ?, ?, ?)[0m  [["key", "environment"], ["value", "development"], ["created_at", "2025-09-25 00:35:00.577189"], ["updated_at", "2025-09-25 00:35:00.577189"]]
+  [1m[36mTRANSACTION (0.4ms)[0m  [1m[36mcommit transaction[0m
+  [1m[36mActiveRecord::SchemaMigration Pluck (0.0ms)[0m  [1m[34mSELECT "schema_migrations"."version" FROM "schema_migrations" ORDER BY "schema_migrations"."version" ASC[0m
+Started GET "/orders" for ::1 at 2025-09-25 06:05:04 +0530
+  
+NameError (uninitialized constant ApplicationController):
+  
+app/controllers/orders_controller.rb:1:in `<top (required)>'
+Started GET "/orders" for ::1 at 2025-09-25 06:05:06 +0530
+  
+NameError (uninitialized constant ApplicationController):
+  
+app/controllers/orders_controller.rb:1:in `<top (required)>'
+Started GET "/orders" for ::1 at 2025-09-25 06:05:07 +0530
+  
+NameError (uninitialized constant ApplicationController):
+  
+app/controllers/orders_controller.rb:1:in `<top (required)>'
+Started GET "/orders" for ::1 at 2025-09-25 06:05:57 +0530
+Processing by OrdersController#index as HTML
+  [1m[36mOrder Load (0.2ms)[0m  [1m[34mSELECT "orders".* FROM "orders"[0m
+Completed 200 OK in 34ms (Views: 1.6ms | ActiveRecord: 0.8ms | Allocations: 24534)
+
+
+Started GET "/favicon.ico" for ::1 at 2025-09-25 06:05:58 +0530
+  
+ActionController::RoutingError (No route matches [GET] "/favicon.ico"):
+  
+  [1m[36mTRANSACTION (0.1ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mOrder Create (2.8ms)[0m  [1m[32mINSERT INTO "orders" ("user_id", "product_name", "amount", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?)[0m  [["user_id", 1], ["product_name", "CAR"], ["amount", 1000.0], ["created_at", "2025-09-25 00:37:44.645900"], ["updated_at", "2025-09-25 00:37:44.645900"]]
+  [1m[36mTRANSACTION (1.9ms)[0m  [1m[36mcommit transaction[0m
+Started GET "/orders" for ::1 at 2025-09-25 06:07:47 +0530
+Processing by OrdersController#index as HTML
+  [1m[36mOrder Load (0.2ms)[0m  [1m[34mSELECT "orders".* FROM "orders"[0m
+Completed 200 OK in 9ms (Views: 7.6ms | ActiveRecord: 0.6ms | Allocations: 5573)
+
+
+Started GET "/orders/new" for ::1 at 2025-09-25 06:07:52 +0530
+Processing by OrdersController#show as HTML
+  Parameters: {"id"=>"new"}
+  [1m[36mOrder Load (0.4ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."id" = ? LIMIT ?[0m  [["id", nil], ["LIMIT", 1]]
+Completed 404 Not Found in 9ms (Views: 0.3ms | ActiveRecord: 0.4ms | Allocations: 1240)
+
+
+Started GET "/orders/1" for ::1 at 2025-09-25 06:08:09 +0530
+Processing by OrdersController#show as HTML
+  Parameters: {"id"=>"1"}
+  [1m[36mOrder Load (0.2ms)[0m  [1m[34mSELECT "orders".* FROM "orders" WHERE "orders"."id" = ? LIMIT ?[0m  [["id", 1], ["LIMIT", 1]]
+Completed 200 OK in 7ms (Views: 1.9ms | ActiveRecord: 0.2ms | Allocations: 292)
+
+
+Started POST "/orders" for ::1 at 2025-09-25 06:15:29 +0530
+Processing by OrdersController#create as */*
+  Parameters: {"user_id"=>1, "product_name"=>"Laptop", "amount"=>999.99, "order"=>{"user_id"=>1, "product_name"=>"Laptop", "amount"=>999.99}}
+  [1m[36mTRANSACTION (0.0ms)[0m  [1m[36mbegin transaction[0m
+  [1m[36mOrder Create (1.5ms)[0m  [1m[32mINSERT INTO "orders" ("user_id", "product_name", "amount", "created_at", "updated_at") VALUES (?, ?, ?, ?, ?)[0m  [["user_id", 1], ["product_name", "Laptop"], ["amount", 999.99], ["created_at", "2025-09-25 00:45:30.024802"], ["updated_at", "2025-09-25 00:45:30.024802"]]
+  [1m[36mTRANSACTION (0.5ms)[0m  [1m[36mcommit transaction[0m
+Completed 201 Created in 66ms (Views: 0.2ms | ActiveRecord: 2.5ms | Allocations: 2623)
+
+
+Started GET "/orders" for ::1 at 2025-09-25 06:15:52 +0530
+Processing by OrdersController#index as */*
+  [1m[36mOrder Load (0.2ms)[0m  [1m[34mSELECT "orders".* FROM "orders"[0m
+Completed 200 OK in 1ms (Views: 1.0ms | ActiveRecord: 0.2ms | Allocations: 440)
+
+
